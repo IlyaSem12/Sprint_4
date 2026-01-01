@@ -1,13 +1,8 @@
 # -*- coding: utf-8 -*-
 import pytest
-from dataclasses import dataclass
 from books_collector import BooksCollector
+from test_data import BooksCollectorData
 
-@dataclass
-class BooksCollectorData:
-    """Создаем датакласс c данными"""
-    book: str = 'Ведьмак'
-    genre: str = 'Фантастика'
 
 class TestBooksCollector():
     #======= Фикстуры =======
@@ -134,3 +129,6 @@ class TestBooksCollector():
         '''Тест проверяет, что книга удалена из избранного'''
         books_collector.delete_book_from_favorites(test_data.book)
         assert books_collector.get_list_of_favorites_books() == [], f'Книга "{test_data.book}" не была удалена из избранного'
+
+    def test_get_list_of_favorites_books_returns_list_of_favorites_books(self, add_book_in_favorites_list, books_collector, test_data):
+        assert books_collector.get_list_of_favorites_books() == [test_data.book], f'Ожидали список избранных с книгой "{test_data.book}"'
